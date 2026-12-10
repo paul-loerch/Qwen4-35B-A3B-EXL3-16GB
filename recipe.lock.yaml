@@ -1,0 +1,34 @@
+schema_version: 1
+recipe: qwen4-35b-a3b-exl3-16gb
+target_gpus:
+  - NVIDIA GeForce RTX 4060 Ti 16GB (sm_89, 16 GB)
+  - NVIDIA GeForce RTX 4080 / 4080 SUPER (sm_89, 16 GB)
+  - NVIDIA GeForce RTX 5060 Ti 16GB / 5070 Ti (sm_120, 16 GB)
+  - NVIDIA RTX A4000 / L4 / T4 (16 GB)
+
+certified_on:
+  gpu: NVIDIA GeForce RTX 4060 Ti 16GB
+  compute_capability: "8.9"
+  vram_total_gib: 16.0
+
+runtime:
+  python: "3.12"
+  torch: "2.11.0+cu128"
+  torchvision: "0.26.0+cu128"
+  exllamav3: "1.7.1+cu128.torch2.11.0"
+  exllamav3_wheel: "https://github.com/turboderp-org/exllamav3/releases/download/v1.7.1/exllamav3-1.7.1+cu128.torch2.11.0-cp312-cp312-linux_x86_64.whl"
+  min_nvidia_driver: "570"
+
+weights:
+  qwen4_2_65bpw:
+    repo_id: turboderp/Qwen4-35B-A3B-exl3
+    branch: 2.65bpw_h4_ng8
+    dir: Qwen4-35B-A3B-EXL3-2.65bpw
+    profiles: [speed, headless, 512k]
+    size_gib: 32.1
+  qwen4_3_17bpw:
+    repo_id: turboderp/Qwen4-35B-A3B-exl3
+    branch: 3.17bpw_h4_ng8
+    dir: Qwen4-35B-A3B-EXL3-3.17bpw
+    profiles: [quality]
+    size_gib: 35.2

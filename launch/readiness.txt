@@ -1,0 +1,29 @@
+# launch/readiness.txt -- log rules checked by launch/up.sh --wait before reporting READY.
+
+# -- runtime and kernel banner
+require  \[exl3-server\] ExLlamaV3 [0-9][^ ]+ \| torch .+ GPU: .+ \(sm_(75|80|86|89|90|100|120|121),
+require  \[exl3-server\] target\+kv loaded in [0-9.]+s \| GPU KV cache size: [0-9,]+ tokens
+require  \[exl3-server\] vision tower loaded \((resident|pinned|pinned fallback)\)
+require  \[exl3-server\] generator ready \| draft=(dflash2|mtp|none)
+
+# -- HTTP API listening on configured host:port
+require  \[exl3-server\] Starting OpenAI server on http://@API_HOST@:@API_PORT@
+require  \[exl3-server\] Application startup complete
+
+# -- fatal boot errors
+fail     OutOfMemoryError
+fail     CUDA out of memory
+fail     CUBLAS_STATUS_
+fail     no kernel image is available
+fail     CUDA error:
+fail     RuntimeError:
+fail     AssertionError
+fail     ValueError:
+fail     Address already in use
+fail     Traceback \(most recent call last\)
+fail     \[exl3-server\] vision tower disabled
+
+# -- expected informational messages
+info     selecting vision_pinned=True
+info     vision tower loaded \(pinned fallback\)
+info     warming up kernels and CUDA graphs

@@ -1,0 +1,19 @@
+# Machine-specific config & runtime state (never commit)
+local.env
+.env
+.venv/
+logs/
+run/
+models/
+cache/
+kv_cache/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+._*
+*.bak
+*.tmp

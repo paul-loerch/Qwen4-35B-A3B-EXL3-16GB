@@ -1,0 +1,10 @@
+Qwen4-35B-A3B EXL3 on 16 GB NVIDIA GPUs — serving recipe
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains NO model weights, NO binary wheels, and NO third-party datasets.
+Third-party software and model weights are distributed separately under their own licenses:
+- Qwen4-35B-A3B (Qwen/Qwen4-35B-A3B & turboderp/Qwen4-35B-A3B-exl3): Apache License 2.0.
+- ExLlamaV3 (https://github.com/turboderp-org/exllamav3): MIT License.
+- PyTorch (https://github.com/pytorch/pytorch): BSD-3-Clause License.
+- LLGuidance (https://github.com/guidance-ai/llguidance): MIT License.
+- aiohttp (https://github.com/aio-libs/aiohttp): Apache License 2.0.
